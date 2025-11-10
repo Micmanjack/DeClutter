@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="icon" type="image/png" href="favicon.png" />
+        <link rel="apple-touch-icon" href="favicon.png">
+        <meta name="apple-mobile-web-app-title" content="">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black">
+        <title>De-Clutter: URL Cleaning Utility</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css"> 
+    </head>
+    <body>
+        
+        <div class="container">
+            
+            <h1>De-Clutter</h1>
+            
+            <div class="subtitle-row">
+                <h2>URL Cleaning Utility</h2>
+                <button id="info-button" onclick="toggleModal(true)">?</button>
+            </div>
+            <hr>
+            
+            <label for="messy-url-input">Paste Messy Link Here:</label>
+            <input type="url" id="messy-url-input" placeholder="e.g., https://example.com/page?utm_source=email&fbclid=" oninput="cleanUrl()">
+
+            <label for="clean-url-result">Clean URL Result:</label>
+            <div class="result-container">
+                <textarea id="clean-url-result" readonly>Paste a URL above to see the clean result instantly...</textarea>
+                <button id="copy-button" onclick="copyUrl()">
+                    <span class="copy-icon">📋</span> Copy
+                </button>
+            </div>
+            
+            <div id="info-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-button" onclick="toggleModal(false)">&times;</span>
+                    <h3>What does De-Clutter do?</h3>
+                    <p>This utility cleans up "messy" URLs by removing the query string—the portion of the link used for tracking or dynamic content.</p>
+                    <p>It gets rid of everything starting from the first (<code>?</code>) onwards. The remaining link is the clean, base URL.</p>
+                    
+                    <p class="example-text">**Example:**</p>
+                    <p class="example-text"><code>https://example.com/page**?utm_source=email&amp;id=123**</code></p>
+                    <p class="example-text">**Becomes:**</p>
+                    <p class="example-text"><code>https://example.com/page</code></p>
+                </div>
+            </div>
+        </div> 
+
+        <script src="scripts.js" async defer></script>
+    </body>
+</html>
